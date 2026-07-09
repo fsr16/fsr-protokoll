@@ -14,7 +14,7 @@
 ) = {
   set document(title: "Protokoll der FSR-Sitzung")
   set page(paper: "a4", margin: 2.5cm, numbering: "1")
-  set text(font: "Roboto", size: 12pt, lang: "de")
+  set text(font: ("Liberation Sans", "Arial", "Helvetica",), fallback: true, size: 12pt, lang: "de")
   set par(justify: false)
 
   show heading.where(level: 1): set heading(numbering: "TOP 1:")
