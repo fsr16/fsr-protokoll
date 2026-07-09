@@ -50,6 +50,26 @@ Die Annahme kann auch unter Vorbehalt erfolgen, indem `#protokoll(datetime(year:
 Sollte sich die Tagesordnung ändern, kann durch den Aufruf von `#tagesordnung(genehmigt: false)` ein entsprechender Hinweis im Protokoll erzeugt werden.
 Hierbei sollten die Änderungen der Tagesordnung als Text unter dem Aufruf von `#tagesordnung` angegeben werden.
 
+Falls die Sitzung nicht abgeschlossen werden kann, kann durch den Aufruf von `#pausierung` eine Pause mit nachfolgender Wiederaufnahme der Sitzung vermerkt werden.
+
+```typst
+// ...
+#pausierung(datetime(hour: 17, minute: 30, second: 00), fortsetzungszeitpunkt: datetime(day: 1970, month: 1, year: 1, hour: 16, minute: 15, second: 0))
+
+// optional, für neue Anwesenheitsliste nach Wiederaufnahme der Sitzung
+#anwesenheitsliste("Maxi Muster")
+```
+
+Hierdurch entsteht der folgende Inhalt:
+
+```
+Die Sitzung wurde um 17:30 Uhr pausiert und wird am 01.01.1970 fortgesetzt.
+
+*Wiedereröffnung der Sitzung:* 01.01.1970 16:15 Uhr
+```
+
+Sollte kein Fortsetzungszeitpunkt angegeben werden, fällt der Inhalt hinter "pausiert" weg.
+
 ## Typst Installation
 Typst kann entweder lokal installiert oder über die [Typst Web App](https://typst.app/) verwendet werden. 
 Anweisungen für die lokale Installation gibt es auf der [Typst GitHub-Seite](https://github.com/typst/typst#installation).

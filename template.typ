@@ -1,3 +1,8 @@
+#let anwesenheitsliste(anwesende) = [
+  *Anwesende:* #anwesende
+  #v(0.5em)
+]
+
 #let fsr-protokoll(
   datum: none,
   anwesende: "",
@@ -23,16 +28,15 @@
   ]
   v(1em)
 
-  [*Anwesende:* #anwesende]
-  v(0.5em)
+  [*Öffnung der Sitzung:* #oeffnung.display("[hour]:[minute]") ]
+  v(0.8em)
+
+  anwesenheitsliste(anwesende)
 
   if geste != none {
     [*Geste des Tages:* #geste]
     v(0.5em)
   }
-
-  [*Öffnung der Sitzung:* #oeffnung.display("[hour]:[minute]") ]
-  v(0.8em)
 
   body
 
@@ -66,3 +70,13 @@
   - Nächster Sitzungstermin am #datum.display("[day].[month].[year]")
 ]
 
+#let pausierung(uhrzeit, fortsetzungszeitpunkt: none) = {
+  v(1em)
+  [Die Sitzung wurde um #uhrzeit.display("[hour]:[minute]") Uhr pausiert#if fortsetzungszeitpunkt != none [ und wird am #fortsetzungszeitpunkt.display("[day].[month].[year]") fortgesetzt].]
+
+  if fortsetzungszeitpunkt != none {
+    pagebreak()
+    [*Wiedereröffnung der Sitzung:* #fortsetzungszeitpunkt.display("[day].[month].[year] [hour]:[minute]") Uhr]
+    v(1em)
+  }
+}
