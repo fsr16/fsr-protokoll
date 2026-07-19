@@ -12,7 +12,7 @@
   logo: "fsr-logo.png",
   body,
 ) = {
-  set document(title: "Protokoll der FSR-Sitzung")
+  set document(title: [Protokoll der FSR-Sitzung vom #datum.display("[day].[month].[year]")])
   set page(paper: "a4", margin: 2.5cm, numbering: "1")
   set text(font: ("Liberation Sans", "Arial", "Helvetica",), fallback: true, size: 12pt, lang: "de")
   set par(justify: false)
